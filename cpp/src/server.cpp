@@ -220,7 +220,12 @@ private:
 
     void accept_loop() {
         while (running.load()) {
-            sockaddr_in ca{}; socklen_t cl = sizeof(ca);
+            sockaddr_in ca{};
+#ifdef _WIN32
+            int cl = sizeof(ca);
+#else
+            socklen_t cl = sizeof(ca);
+#endif
 #ifdef _WIN32
             SOCKET cfd = accept(listen_fd, (struct sockaddr*)&ca, &cl);
             if (cfd == INVALID_SOCKET) { if (!running.load()) break; continue; }
