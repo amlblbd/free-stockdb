@@ -9,7 +9,6 @@ output/
 tunnel_api_key.txt
 **/tunnel_api_key.txt
 /.vscode/
-/free-stockdb-windows-*.zip
 /stockdb/*
 !/stockdb/pybao/
 /stockdb/pybao/*
